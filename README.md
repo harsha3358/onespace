@@ -1,50 +1,54 @@
 # OneSpace
 
-**Your files. Everywhere. Even offline.** A private, end-to-end encrypted file sync system
-that you own completely and that costs **₹0 / $0** to run.
+> **MEMO — From the CEO's desk. To: All Staff. Re: Where your files live now.**
 
-- **Server**: one Python process on your own PC. Your files are stored on your own disk, encrypted.
-- **Web app** (also installable on your phone as an app): browse, upload, preview, download, version history, trash, conflicts, devices.
-- **Works offline in the app too**: folders you visited and files you opened stay available; new folders, uploads, renames, moves, trash and spreadsheet edits made offline are queued on the device (encrypted) and synced in order as soon as the server is reachable again.
-- **Desktop agent**: keeps real folders on your laptop (e.g. `Documents\Work`) in sync, works offline, catches up when you reconnect.
+Team,
 
-What changed from the original plan, and why, is in [docs/SPEC.md](docs/SPEC.md).
+After careful review, leadership has concluded that paying a monthly fee to rent a folder is not, in fact, a "strategy." Effective immediately, we have our own cloud. It runs on one PC. It costs **₹0 / $0**. Please hold your applause; I know it's hard.
+
+**OneSpace** is a private, end-to-end encrypted file sync system. Your files live on our own disk, encrypted. Even the server can't read them, which puts it one step ahead of most of you on discretion.
+
+What you get:
+
+- **Web app** (installs on your phone like a real app): browse, upload, preview, version history, trash, conflicts, devices, and a spreadsheet editor.
+- **Offline mode.** Edits made without internet are queued, encrypted, and synced when you reconnect. Yes, even on the train. No, that is not an excuse to stop working.
+- **Desktop agent.** Keeps real folders on your laptop in sync. Never deletes your local files, which is more restraint than I've seen in some departments.
+
+The full rationale lives in [docs/SPEC.md](docs/SPEC.md), for those who read things.
 
 ---
 
-## 1. Start the server (this PC)
+## 1. Start the server
 
-**Easiest:** open **`For You/1 - Laptop (Windows)`** and double-click **`Start OneSpace (Windows).cmd`**. It installs what's needed, starts the server minimized, and opens OneSpace in its own window. `For You/HOW TO USE.txt` walks through Windows, iPhone and Android setup.
+The fast way: run **`Install OneSpace.cmd`** from the setup zip. It installs everything, puts an icon on the Desktop, and starts OneSpace at login. Even Marketing has done it.
 
-Or double-click **`start-server.bat`**, or run:
+The manual way, for engineers who distrust double-clicking:
 
 ```powershell
 python serve.py
 ```
 
-Then open **http://localhost:8750** in your browser and create your account:
+Open **http://localhost:8750** and create your account:
 
-1. **Username**: the name you type when you sign in.
-2. **Access code**: one code you type on every device (laptop, phone, tablet) to sign in. It also encrypts your files, and it never leaves your device as-is. Longer is safer.
-3. **Recovery key**: shown once. Write it down or download it, and keep it offline. It is the only way back in if you forget the access code.
+1. **Username** — what you type to sign in.
+2. **Access code** — one code for every device. It also encrypts your files and never leaves your device as-is. Longer is safer. "1234" is a resignation letter.
+3. **Recovery key** — shown **once**. Write it down. Keep it offline. Do not email it to yourself; we've talked about this.
 
-Each device stays signed in until you sign it out, so you only type the code once per device.
-
-First-time setup is only allowed from the server PC itself (localhost), so nobody else can take over a fresh install.
+Each device stays signed in until you sign it out. First-time setup only works on the server PC itself, so no one can hijack a fresh install. You're welcome.
 
 ### More than one person
 
-One OneSpace can hold several separate accounts. Each has its own username, access code, files and devices, and nobody can see anyone else's files.
+Yes, your colleagues can have accounts too. Everyone gets their own username, code, files and devices. Nobody sees anyone else's files. HR loves this.
 
-- On the server PC, anyone can choose **Create account** on the sign-in page.
-- From any other device, they need an invite code: sign in, open **Settings → Invite someone**, and give them the code (it works once, for 2 days). They choose **Create account**, enter the code, and pick their own username and access code.
-- A OneSpace set up before accounts existed keeps all its files; its username is `main`.
+- On the server PC: **Create account** on the sign-in page.
+- Anywhere else: an invite code is required. **Settings → Invite someone** gives a one-time code, valid for 2 days.
+- Installs from before accounts existed keep their files under the username `main`.
 
-Your encrypted files and database live in `onespace\data\`.
+All data lives in `onespace\data\`. Do not touch it. Do not "tidy it up."
 
 ## 2. Sync a folder from a computer
 
-On any computer that has Python 3.11+ and this folder:
+Requires Python 3.11+. Three commands. I believe in you.
 
 ```powershell
 python -m onespace_client login --server http://localhost:8750 --user YOURNAME
@@ -58,71 +62,73 @@ python -m onespace_client add "C:\Users\<you>\Documents" --cloud Documents
 python -m onespace_client run
 ```
 
-Or double-click **`start-agent.bat`** after logging in once. Other commands:
+Or double-click **`start-agent.bat`** after logging in once.
 
 | Command | What it does |
 |---|---|
-| `status` | Shows what's synced, waiting, in conflict or needing attention |
-| `sync` | Runs one sync now |
-| `list` | Lists synced folders |
-| `pause <folder>` / `resume <folder>` | Pauses or resumes a folder |
-| `remove <folder>` | Stops syncing. **Deletes nothing**, locally or in the cloud |
-| `retry` | Retries items that needed attention |
-| `logout` | Signs this computer out |
-| `login --recovery` | Signs in with your recovery key instead of the access code |
+| `status` | What's synced, waiting, in conflict or needs attention |
+| `sync` | Sync once, now |
+| `list` | List synced folders |
+| `pause` / `resume <folder>` | Pause or resume a folder |
+| `remove <folder>` | Stop syncing. **Deletes nothing.** Breathe. |
+| `retry` | Retry items that needed attention |
+| `logout` | Sign this computer out |
+| `login --recovery` | Sign in with the recovery key |
 
-To start syncing automatically at login: press `Win + R`, type `shell:startup`, and put a shortcut to `start-agent.bat` there (do the same with `start-server.bat` on the server PC).
+Auto-start: `Win + R` → `shell:startup` → drop a shortcut to `start-agent.bat` in there.
 
-**Safety rules the agent follows:** it never deletes your local files. If something is deleted on another device, the local copy goes to `%USERPROFILE%\.onespace\trash`. If two devices edit the same file, both versions are kept. Files that are still being written are skipped until they're stable. Office lock files, `.git`, `node_modules` and similar are ignored.
+**House rules the agent follows** (more than I can say for the break room):
+- Never deletes local files. Things deleted elsewhere go to `%USERPROFILE%\.onespace\trash`.
+- Two people edit the same file? Both versions are kept. Settle it in a meeting.
+- Files still being written are skipped until they settle.
+- Lock files, `.git`, `node_modules` and similar clutter are ignored.
 
-## 3. Use it from your phone or anywhere — free
+## 3. Phones, and working "from anywhere"
 
-**iPhone or Android on the same Wi-Fi (no extra software):** `start-server.bat` / the `For You` launcher also serve OneSpace over HTTPS at `https://<this PC's IP>:8751` using a private certificate made on this PC. Install `For You/2 - iPhone/OneSpace-iPhone.mobileconfig` on the iPhone once, then turn it on under Settings → General → About → Certificate Trust Settings. On Android install `For You/3 - Android/OneSpace-Android-certificate.crt` as a CA certificate (Settings → search "CA certificate"). Step-by-step: `For You/HOW TO USE.txt`.
+**Same Wi-Fi:** OneSpace also serves HTTPS on port **8751** with a private certificate. Open **Devices → Connect a new device**, scan the QR code, and follow the page. Phones must trust the OneSpace certificate once, or Chrome refuses to install the app and shows a red ✖. Think of it as onboarding.
 
-**From anywhere:**
+**Anywhere else:** use **Tailscale** (free, up to 100 devices). No router ports, no heroics.
 
-Browsers only allow encryption on secure (`https://`) pages, and you don't want to open ports on your router. The free, safe way is **Tailscale** (free for personal use, up to 100 devices):
-
-1. Install Tailscale on the server PC and on your phone, and sign in to both with the same account.
-2. On the server PC, run once:
+1. Install Tailscale on the server PC and your phone, same account.
+2. On the server PC, once:
    ```powershell
    tailscale serve --bg 8750
    ```
-   It prints an address like `https://your-pc.tailnet-name.ts.net`, with a real HTTPS certificate, reachable only by your own devices.
-3. Open that address on your phone, sign in, then use the browser's **Add to Home screen** to install OneSpace as an app.
+3. Open the `https://…ts.net` address it prints, sign in, and install the app. Real certificate, only your devices can reach it.
 4. Other laptops: `python -m onespace_client login --server https://your-pc.tailnet-name.ts.net`
 
-### Why not Vercel?
+### "Why not just put it on Vercel?"
 
-Vercel's free tier runs short-lived functions without a disk, and Vercel Blob's free storage is small (around 1 GB) and billed beyond that. A sync server needs a database and storage that persist, so Vercel would cost money, or lose data, as soon as you have real files. Your own disk is free and has hundreds of GB. If you later want it running 24/7 without leaving a PC on, **Oracle Cloud "Always Free"** gives a small VM with ~200 GB of disk at no cost: run `python serve.py --host 127.0.0.1` there and add Tailscale the same way.
+Because Vercel's free tier has no persistent disk and about 1 GB of storage. A sync server needs both. We would either pay or lose data, and I refuse to present either at the board meeting. Want it running 24/7 without a PC on? **Oracle Cloud Always Free** gives ~200 GB at no cost. Run `python serve.py --host 127.0.0.1` there and add Tailscale.
 
-## 4. Backups (sync is not a backup)
+## 4. Backups (sync is not a backup — say it with me)
 
 ```powershell
 python -m onespace_server.backup "D:\OneSpace-Backup" --data data
 ```
 
-Or edit and double-click `backup.bat`. Backups are incremental: file pieces never change, so only new ones are copied. To run it every 6 hours automatically:
+Or edit and run `backup.bat`. Backups are incremental. Every 6 hours, automatically:
 
 ```powershell
 schtasks /Create /SC HOURLY /MO 6 /TN "OneSpace backup" /TR "\"C:\path\to\OneSpace\backup.bat\""
 ```
 
-File contents in backups are encrypted, so a free cloud drive (e.g. a Google Drive for desktop folder) is a fine destination. File *names* are visible in the backed-up database, though.
+File contents in backups stay encrypted, so a cloud drive is a fine destination. File *names* are visible in the database copy, so maybe don't name things `salary-negotiation-final-v3.xlsx`.
 
-**Restore:** stop the server, copy `onespace.db` and `blobs\` from the backup into `onespace\data\`, start the server.
+**Restore:** stop the server, copy `onespace.db` and `blobs\` back into `onespace\data\`, start the server.
 
-**Forgot your access code?** On the sign-in screen choose "Forgot code?", enter the recovery key, and pick a new code. Nobody can reset the code without the recovery key, because the code is what encrypts your files.
-**Sign every device out at once?** On the server PC: `python -m onespace_server.reset_password --data data`.
-**Lost a device?** Web app → Devices → Remove. It's locked out on its next request.
+**Incident response:**
+- **Forgot your code?** "Forgot code?" on sign-in, enter the recovery key, pick a new code. Nobody can reset it without that key, including me. Especially me.
+- **Sign every device out?** On the server PC: `python -m onespace_server.reset_password --data data`
+- **Lost a device?** Web app → Devices → Remove. Locked out on its next request.
 
-## 5. How it works (short)
+## 5. How it works (the investor version)
 
-- Files are split into 4 MB pieces. Each piece is encrypted with AES-256-GCM on your device and named by a keyed fingerprint. The server stores only ciphertext and can't read your files.
-- Uploads send only the pieces the server doesn't have yet. So interrupted uploads resume, duplicate files cost nothing, and old versions are cheap.
-- Every change gets a server sequence number. Devices ask "what changed since #N?", so timestamps and clock drift don't matter.
-- A save from a device that missed someone else's edit is never thrown away. It becomes a "conflict copy" next to the original, shown under **Conflicts**.
-- If a file is deleted on one device but edited on another, the edit wins and the file comes back.
+- Files are cut into 4 MB pieces, each encrypted with **AES-256-GCM** on your device. The server stores only ciphertext.
+- Uploads send only pieces the server lacks: interrupted uploads resume, duplicates are free, old versions are cheap.
+- Every change gets a sequence number. Devices ask "what changed since #N?", so clock drift is irrelevant. Unlike your timesheets.
+- A save that missed someone else's edit becomes a **conflict copy**, never a casualty.
+- Deleted on one device, edited on another? The edit wins. Initiative is rewarded here.
 
 ## 6. Tests
 
@@ -130,16 +136,21 @@ File contents in backups are encrypted, so a free cloud drive (e.g. a Google Dri
 python -m unittest discover -s tests -v
 ```
 
-22 acceptance tests cover the release criteria from the spec: offline edits surviving restarts, conflict copies, resumable uploads, no resurrection of deleted files, edit-beats-delete, revision restore, device revocation, ciphertext-only storage, idempotency, rename detection, backup/restore and more.
+35 tests: offline edits surviving restarts, conflicts, resumable uploads, no zombie files, edit-beats-delete, revision restore, device revocation, ciphertext-only storage, accounts, phone access, backup/restore. They all pass. Set the bar accordingly.
 
-## Project layout
+## Org chart
 
 ```
 onespace/
-├── serve.py, start-server.bat, start-agent.bat, backup.bat
-├── onespace_server/      FastAPI server, SQLite, encrypted blob store, backup, password reset
-│   └── web/              the web app / PWA (no build step)
-├── onespace_client/      desktop sync agent: crypto, keystore (Windows DPAPI), engine, CLI
-├── tests/                acceptance tests
-└── docs/SPEC.md          the optimized specification
+├── serve.py, autostart.py, OneSpace.pyw, *.bat
+├── onespace_server/   FastAPI server, SQLite, encrypted blob store, backup, phone setup
+│   └── web/           the web app / PWA (no build step, no drama)
+├── onespace_client/   desktop sync agent: crypto, keystore (Windows DPAPI), engine, CLI
+├── installer/         Windows installer and setup-zip builder
+├── tests/             the reason we sleep at night
+└── docs/SPEC.md       the specification
 ```
+
+That's all. Back to work.
+
+— *The CEO*
