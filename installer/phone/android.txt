@@ -1,0 +1,38 @@
+OneSpace on Android
+===================
+
+First install OneSpace on the laptop (folder "1 - Windows"). When it finishes, the laptop shows
+a page called "OneSpace is ready" with a square code on it. Then on the Android phone:
+
+  1. Connect the phone to the SAME Wi-Fi as the laptop.
+
+  2. Open the Camera app (or Google Lens) and point it at the code on the laptop screen.
+     Tap the link that appears and open it in Chrome.
+     (No camera handy? On the laptop page, send yourself the link shown under the code,
+      e.g. on WhatsApp, and tap it on the phone.)
+
+  3. Chrome opens "OneSpace" setup. It takes about two minutes, one time only:
+       a. Tap "1 - Download certificate". If Chrome asks, tap "Download" / "Keep".
+          IMPORTANT: if the phone says "Can't open file" - that is NORMAL. Android never opens
+          certificates from Downloads. Don't tap the file; do step b.
+       b. Open Settings, search "CA certificate", tap it.
+            Not found?  Samsung: Security and privacy -> More security settings ->
+                        Install from device storage -> CA certificate
+                        Pixel / others: Security & privacy -> More security ->
+                        Encryption & credentials -> Install a certificate -> CA certificate
+          Tap "Install anyway", unlock, and pick "OneSpace-certificate" from Downloads.
+          You should see "CA certificate installed".
+       c. Go back to Chrome and tap "3 - Open OneSpace".
+
+  4. Tap "Install" when OneSpace offers it (or Chrome's three dots -> "Install app").
+     The OneSpace app icon goes on your home screen.
+
+  5. Sign in with the SAME account you made on the laptop (the sign-in code shown on the
+     laptop works here too).
+
+Good to know
+  - Use Chrome (Samsung Internet also works).
+  - Your files sync whenever the phone and the laptop are on the same Wi-Fi and the laptop is on.
+    Anything you change while away is saved on the phone and sent when you're back.
+  - Changed Wi-Fi router, or the link stopped working? On the laptop double-click
+    "OneSpace - connect a phone" on the Desktop and scan the new code.

@@ -1,0 +1,26 @@
+OneSpace on a Windows laptop
+============================
+
+  1. Double-click  "Install OneSpace".
+     If Windows shows "Windows protected your PC": click "More info" -> "Run anyway".
+     A window shows each step. The first time it needs internet for a minute.
+
+     - No Python on this laptop? The installer opens the free Python download page.
+       Install it, TICK "Add python.exe to PATH" on its first screen, then run
+       "Install OneSpace" again.
+     - When Windows asks whether Python may use networks: tick "Private networks" and click Allow.
+       That is what lets your phone reach this laptop.
+
+  2. When it finishes, a page "OneSpace is ready" opens with a code to scan.
+     Click "Open OneSpace on this laptop" and create your account (pick a strong password -
+     everything is encrypted with it and nobody, not even this laptop, can recover it).
+
+  3. Now set up your phone: see the "2 - iPhone" or "3 - Android" folder.
+
+What you get
+  - OneSpace lives in  C:\Users\<you>\OneSpace . Your files are in its "data" folder.
+  - Desktop icons:  "OneSpace" (open it)  and  "OneSpace - connect a phone" (show the code again).
+  - It starts by itself, hidden, every time you log in. In the OneSpace folder you'll find
+    "Stop OneSpace", "Auto-start ON/OFF" and "Uninstall OneSpace" (uninstall keeps your files).
+  - Running the installer again later updates OneSpace and never touches your files.
+  - Back up the "data" folder now and then (e.g. copy it to a USB drive).

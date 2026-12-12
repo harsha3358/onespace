@@ -1,0 +1,18 @@
+data/
+demo-data/
+__pycache__/
+*.pyc
+test-data/
+TEST-ACCOUNT.txt
+test-sync/
+test-agent/
+# personal setup files and secrets: never commit
+For You/
+*.pem
+*.key
+*.crt
+*.db
+*.sqlite*
+*.mobileconfig
+*.zip
+.env

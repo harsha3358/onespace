@@ -1,0 +1,31 @@
+OneSpace on iPhone
+==================
+
+First install OneSpace on the laptop (folder "1 - Windows"). When it finishes, the laptop shows
+a page called "OneSpace is ready" with a square code on it. Then on the iPhone:
+
+  1. Connect the iPhone to the SAME Wi-Fi as the laptop.
+
+  2. Open the Camera app and point it at the code on the laptop screen.
+     Tap the yellow link that appears.
+     (No camera handy? On the laptop page, send yourself the link shown under the code,
+      e.g. on WhatsApp, then tap it on the iPhone and choose "Open in Safari".)
+
+  3. Safari opens "OneSpace" setup. It takes about a minute, one time only:
+       a. Tap "Install OneSpace", then "Allow".
+       b. Open Settings -> "Profile Downloaded" (at the top) -> Install -> enter your
+          iPhone passcode -> Install -> Done.
+       c. Settings -> General -> About -> Certificate Trust Settings -> turn ON
+          "OneSpace Local CA". (This lets your iPhone talk to your laptop privately.)
+
+  4. The OneSpace app icon is now on your Home Screen. Tap it.
+
+  5. Sign in with the SAME account you made on the laptop (the sign-in code shown on the
+     laptop works here too).
+
+Good to know
+  - Open the link in Safari (not Chrome) - only Safari can install the profile.
+  - Your files sync whenever the iPhone and the laptop are on the same Wi-Fi and the laptop is on.
+    Anything you change while away is saved on the iPhone and sent when you're back.
+  - Changed Wi-Fi router, or the link stopped working? On the laptop double-click
+    "OneSpace - connect a phone" on the Desktop and scan the new code.
