@@ -20,7 +20,7 @@ The full rationale lives in [docs/SPEC.md](docs/SPEC.md), for those who read thi
 
 ## 1. Start the server
 
-The fast way: run **`Install OneSpace.cmd`** from the setup zip. It installs everything, puts an icon on the Desktop, and starts OneSpace at login. Even Marketing has done it.
+The fast way: **[download OneSpace-Setup.zip](https://github.com/harsha3358/onespace/releases/latest/download/OneSpace-Setup.zip)**, unzip it, and run **`Install OneSpace.cmd`**. It installs everything, puts an icon on the Desktop, and starts OneSpace at login. Even Marketing has done it.
 
 The manual way, for engineers who distrust double-clicking:
 
